@@ -1,0 +1,29 @@
+<div>
+    <form #f = "ngForm">
+        <section>
+            <label for="title">Titulo:</label>
+            <input type="text" name="title" [(ngModel)]="task.title" #nombre="ngModel" required minlength="3">
+            <span *ngIf="nombre.touched && nombre.invalid" style="color:red">Debe tener 3 minimo</span>
+        </section>
+        <br>
+        <section>
+            <label for="descripcion">Descripción:</label>
+            <input type="text" name="descripcion" [(ngModel)]="task.descripcion">
+        </section>
+        <br>
+        <section>
+            <label for="prioridad">Prioridad:</label>
+            <select name="prioridad" [(ngModel)]="task.prioridad">
+                <option *ngFor="let op of opciones" [value]="op">{{ op }}</option>
+            </select>
+        </section>
+        <br>
+        <section>
+            <label for="completed">Completada:</label>
+            <input type="checkbox" name="completed" [(ngModel)]="task.completed">
+        </section>
+    </form>
+    <button [disabled]="task.title.length <= 0" (click)="guardar(task)">Guardar</button>
+    <button [disabled]="f.invalid" (click)="guardar(task)">Guardar</button>
+    <!--2formas, esta2º es con #f="ngForm" si se cumple o no-->
+</div>

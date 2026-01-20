@@ -1,0 +1,30 @@
+<p *ngIf="!cargado">Cargando...</p>
+<p *ngIf="error">Error al cargar</p>
+<p *ngIf="cargado && task.length === 0">No hay tareas</p>
+
+<div>
+    <label>Busqueda por título:</label>
+    <input type="text" [(ngModel)]="busca" (input)="filtrar()">
+    <p *ngFor="let t of taskfiltradas">{{t.title}}</p>
+</div>
+
+<table *ngIf="cargado && !error && task.length > 0">
+    <tr>
+        <th>Titulo</th>
+        <th>Estado</th>
+        <th>Prioridad</th>
+        <th>Acciones</th>
+    </tr>
+    <tr *ngFor="let t of task">
+        <td>{{ t.title }}</td>
+        <td (click)= "cambioEstado(t)" style="cursor: pointer;">
+            {{ t.completed ? 'Completada' : 'Pendiente'}}
+        </td>
+        <td> {{ t.prioridad }} </td>
+        <td>
+            <button (click)="verTarea(t.id!)">Ver</button>
+            <button (click)="editarTarea(t.id!)">Editar</button>
+            <button (click)="deleteTarea(t.id!)">Eliminar</button>
+        </td>
+    </tr>
+</table>
